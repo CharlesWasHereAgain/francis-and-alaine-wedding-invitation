@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Francis &amp; Alaine | We're Getting Married — December 19, 2026</title>
-<meta name="description" content="Join Francis &amp; Alaine as they celebrate their wedding on December 19, 2026. Find the schedule, venue, entourage, FAQs, and RSVP here.">
+<title>Francis &amp; Alaine | Mabuhay ang Bagong Kasal! — December 19, 2026</title>
+<meta name="description" content="Mabuhay ang bagong kasal! Francis &amp; Alaine were married on December 19, 2026. Thank you for celebrating with us.">
 
-<meta property="og:title" content="Francis &amp; Alaine | We're Getting Married">
-<meta property="og:description" content="Join us as we say I do — December 19, 2026.">
+<meta property="og:title" content="Francis &amp; Alaine | Mabuhay ang Bagong Kasal!">
+<meta property="og:description" content="We said I do — December 19, 2026.">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='80'%3E%F0%9F%A4%8D%3C/text%3E%3C/svg%3E">
@@ -51,7 +51,7 @@
   --font-body:    'Karla', 'Segoe UI', sans-serif;
 
   --text-hero-name:  clamp(2.75rem, 8vw, 6rem);
-  --text-hero-wedo:  clamp(1.4rem, 3.6vw, 2.1rem);
+  --text-hero-cheer: clamp(1.45rem, 4.6vw, 3.1rem);
   --text-h2:         clamp(2rem, 4.4vw, 2.75rem);
   --text-h3:         clamp(1.25rem, 2.4vw, 1.55rem);
   --text-kicker:     clamp(0.72rem, 1.2vw, 0.8rem);
@@ -224,7 +224,7 @@ body::before{
 .hero__petals{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
 
 .hero__kicker{ font-size:var(--text-kicker); letter-spacing:.25em; text-transform:uppercase; color:var(--kicker); font-weight:600; }
-.hero__wedo{ font-family:var(--font-display); font-style:italic; font-weight:500; font-size:var(--text-hero-wedo); color:var(--gold-deep); margin-top:1.1rem; }
+.hero__cheer{ font-family:var(--font-display); font-weight:700; font-size:var(--text-hero-cheer); line-height:1.15; letter-spacing:.03em; text-transform:uppercase; text-wrap:balance; color:var(--gold-deep); margin-top:1.1rem; }
 .hero__names{
   font-size:var(--text-hero-name); font-weight:700; margin-top:.4rem;
   color:var(--hero-name);
@@ -237,10 +237,7 @@ body::before{
 .hero__date-row .rule{ width:34px; height:1px; background:var(--line); }
 .hero__date{ font-size:.95rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
 
-.hero__countdown{ display:flex; gap:clamp(1rem,4vw,2.2rem); margin-top:2.6rem; }
-.countdown-item{ display:flex; flex-direction:column; align-items:center; min-width:56px; }
-.countdown-num{ display:inline-block; font-family:var(--font-display); font-size:clamp(1.5rem,4vw,2.3rem); font-weight:600; font-variant-numeric:tabular-nums; }
-.countdown-label{ font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--bark-soft); margin-top:.2rem; }
+.hero__thanks{ font-family:var(--font-display); font-style:italic; font-weight:500; font-size:clamp(1.1rem,2.2vw,1.4rem); line-height:1.45; max-width:32ch; text-wrap:balance; margin-top:1.8rem; }
 
 .hero__scroll{ position:relative; z-index:2; margin-top:3rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; color:var(--bark-soft); }
 .hero__scroll-mouse{ width:22px; height:34px; border:1.5px solid var(--gold); border-radius:12px; position:relative; }
@@ -281,6 +278,9 @@ body::before{
    ============================================================ */
 .details-grid{ display:grid; grid-template-columns:1fr; gap:1.5rem; }
 @media (min-width:640px){ .details-grid{ grid-template-columns:1fr 1fr; } }
+/* three visible cards while the attire cards are hidden: no gap on tablets, one row on desktop */
+@media (min-width:640px) and (max-width:959px){ .details-grid:has(> [hidden]) > :first-child{ grid-column:1/-1; } }
+@media (min-width:960px){ .details-grid:has(> [hidden]){ grid-template-columns:repeat(3,1fr); } }
 
 .detail-card{ background:var(--ivory); border-radius:var(--radius-card); padding:2.1rem 1.8rem; box-shadow:var(--shadow-soft); transition:transform .4s var(--ease), box-shadow .4s var(--ease); }
 .detail-card:hover{ transform:translateY(-6px); }
@@ -381,7 +381,7 @@ body::before{
 .faq-answer-inner p{ padding-bottom:1.3rem; color:var(--bark-soft); max-width:60ch; }
 
 /* ============================================================
-   10. RSVP
+   10. MESSAGE FORM
    ============================================================ */
 .rsvp__wrap{ max-width:560px; margin-inline:auto; background:var(--ivory); border-radius:var(--radius-card); padding:clamp(1.8rem,5vw,3rem); box-shadow:var(--shadow-soft); }
 .rsvp-deadline{ text-align:center; font-size:.85rem; color:var(--bark-soft); margin-bottom:1.8rem; }
@@ -392,15 +392,6 @@ body::before{
 }
 .form-group input:focus, .form-group textarea:focus{ border-color:var(--gold); }
 .form-group textarea{ resize:vertical; min-height:100px; }
-
-.attendance-toggle{ display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
-.attendance-toggle input{ position:absolute; opacity:0; pointer-events:none; }
-.attendance-toggle label{
-  display:flex; align-items:center; justify-content:center; text-align:center; padding:.9rem .5rem; border-radius:12px; border:1.5px solid var(--line);
-  font-size:.9rem; font-weight:600; color:var(--bark-soft); cursor:pointer; transition:all .25s; text-transform:none; letter-spacing:0; text-wrap:balance;
-}
-.attendance-toggle input:checked + label{ border-color:var(--gold); background:var(--gold); color:var(--ivory); }
-
 
 .rsvp-form .btn{ width:100%; margin-top:.5rem; }
 .rsvp-error{ text-align:center; font-size:.85rem; color:#B3261E; margin-top:.9rem; }
@@ -477,9 +468,9 @@ body::before{
 .motion .site-footer > *{ opacity:0; }
 .motion .detail-card{ transition:box-shadow .4s var(--ease); }
 .motion .detail-card:hover{ transform:none; }
-.motion .btn, .motion .nav-link--cta, .motion .save-date__btn{ transition-property:background, color, box-shadow, border-color; }
+.motion .btn, .motion .nav-link--cta{ transition-property:background, color, box-shadow, border-color; }
 .motion .btn--primary:hover{ transform:none; }
-.motion .attendance-toggle label{ transition-property:border-color, background, color; }
+
 /* touch press springs own the transform on phones */
 .motion.touch .gallery-thumb{ transition:none; }
 .touch .detail-card__glare{ background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%), rgba(187,169,220,.28), transparent 60%); }
@@ -489,25 +480,6 @@ body::before{
 .nav-indicator{ position:absolute; left:0; bottom:calc(50% - 1.05rem); height:1.5px; width:0; background:var(--gold); border-radius:2px; pointer-events:none; opacity:0; transition:opacity .25s; }
 @media (min-width:901px){ .has-indicator .nav-link::after{ display:none; } }
 @media (max-width:900px){ .nav-indicator{ display:none; } }
-
-/* hero: save the date */
-.save-date{ position:relative; margin-top:1.9rem; }
-.save-date__btn{
-  display:inline-flex; align-items:center; gap:.55rem; padding:.62rem 1.3rem;
-  border:1.5px solid var(--gold); border-radius:100px; background:rgba(253,251,255,.55); backdrop-filter:blur(6px);
-  font-size:.74rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-deep);
-  transition:background .25s, color .25s;
-}
-.save-date__btn:hover, .save-date__btn[aria-expanded="true"]{ background:var(--gold); color:var(--ivory); }
-.save-date__btn svg{ width:15px; height:15px; }
-.save-date__menu{
-  position:absolute; top:calc(100% + .6rem); left:50%; translate:-50% 0; z-index:5;
-  min-width:230px; padding:.45rem; text-align:left; transform-origin:top center;
-  background:var(--ivory); border-radius:16px; box-shadow:var(--shadow-soft), 0 0 0 1px var(--line);
-}
-.save-date__menu a, .save-date__menu button{ display:flex; align-items:center; gap:.65rem; width:100%; padding:.7rem .9rem; border-radius:10px; font-size:.9rem; font-weight:500; text-align:left; transition:background .2s; }
-.save-date__menu a:hover, .save-date__menu button:hover, .save-date__menu a:focus-visible, .save-date__menu button:focus-visible{ background:var(--parchment); }
-.save-date__menu svg{ width:16px; height:16px; color:var(--gold); flex-shrink:0; }
 
 /* story: clickable photos + scroll-drawn timeline */
 .arch-frame{ display:block; width:100%; }
@@ -541,7 +513,7 @@ body::before{
 .lightbox{ touch-action:pan-y; }
 .lightbox__counter{ position:absolute; bottom:1.6rem; left:50%; transform:translateX(-50%); color:var(--ivory); font-size:.72rem; letter-spacing:.22em; opacity:.8; font-variant-numeric:tabular-nums; }
 
-/* RSVP celebration hearts */
+/* message-sent celebration hearts */
 .burst-layer{ position:fixed; inset:0; pointer-events:none; z-index:1500; overflow:hidden; }
 .burst-heart{ position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; }
 .burst-heart svg{ width:100%; height:100%; display:block; }
@@ -562,8 +534,8 @@ body::before{
       <li><a href="#story" class="nav-link" data-nav>Our Story</a></li>
       <li><a href="#details" class="nav-link" data-nav>Details</a></li>
       <li><a href="#entourage" class="nav-link" data-nav>Entourage</a></li>
-      <li><a href="#faqs" class="nav-link" data-nav>FAQs</a></li>
-      <li><a href="#rsvp" class="nav-link nav-link--cta" data-nav>RSVP</a></li>
+      <li hidden><a href="#faqs" class="nav-link" data-nav>FAQs</a></li>
+      <li><a href="#rsvp" class="nav-link nav-link--cta" data-nav>Send Wishes</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -594,8 +566,8 @@ body::before{
   <canvas class="hero__petals" id="heroPetals" aria-hidden="true"></canvas>
 
   <div class="hero__content">
-    <p class="hero__kicker">Together with our families</p>
-    <p class="hero__wedo">We Do</p>
+    <p class="hero__kicker">Just Married</p>
+    <p class="hero__cheer" lang="fil">Mabuhay ang Bagong&nbsp;Kasal!</p>
     <h1 class="hero__names">Francis <span class="amp">&amp;</span> Alaine</h1>
     <div class="hero__date-row">
       <span class="rule"></span>
@@ -603,29 +575,7 @@ body::before{
       <span class="rule"></span>
     </div>
 
-    <div class="hero__countdown" id="countdown" aria-label="Countdown to the wedding">
-      <div class="countdown-item"><span class="countdown-num" id="cdDays">00</span><span class="countdown-label">Days</span></div>
-      <div class="countdown-item"><span class="countdown-num" id="cdHours">00</span><span class="countdown-label">Hours</span></div>
-      <div class="countdown-item"><span class="countdown-num" id="cdMins">00</span><span class="countdown-label">Minutes</span></div>
-      <div class="countdown-item"><span class="countdown-num" id="cdSecs">00</span><span class="countdown-label">Seconds</span></div>
-    </div>
-
-    <div class="save-date">
-      <button type="button" class="save-date__btn" id="saveDateBtn" aria-expanded="false" aria-controls="saveDateMenu">
-        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        Save the Date
-      </button>
-      <div class="save-date__menu" id="saveDateMenu" hidden>
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Francis%20%26%20Alaine%27s%20Wedding&amp;dates=20261219T060000Z%2F20261219T140000Z&amp;location=Saint%20Augustine%20Parish%20Church%2C%20Bay%2C%20Laguna&amp;details=Ceremony%20at%202%3A00%20PM%20%E2%80%94%20Saint%20Augustine%20Parish%20Church%2C%20Bay%2C%20Laguna.%0AReception%20at%206%3A00%20PM%20%E2%80%94%20Royal%20Palm%20Resort%2C%20Bay%2C%20Laguna." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          Google Calendar
-        </a>
-        <button type="button" id="icsDownload">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Apple / Outlook (.ics)
-        </button>
-      </div>
-    </div>
+    <p class="hero__thanks">Thank you for celebrating our special day with us.</p>
   </div>
 
   <a href="#story" class="hero__scroll" aria-label="Scroll to Our Story">
@@ -727,7 +677,7 @@ body::before{
 <section class="section section--alt" id="details">
   <div class="container">
     <div class="section-title-wrap reveal">
-      <span class="kicker">Everything You Need To Know</span>
+      <span class="kicker">How We Celebrated</span>
       <h2 class="section-title">Wedding Details</h2>
     </div>
 
@@ -749,8 +699,8 @@ body::before{
         <p class="gift-note">GCash — <strong>ALAINE M.</strong></p>
       </div>
 
-      <!-- Dress code -->
-      <div class="detail-card reveal">
+      <!-- Dress code — hidden after the wedding; remove "hidden" to show again -->
+      <div class="detail-card reveal" hidden>
         <div class="detail-card__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4h6M9 4a3 3 0 006 0M9 4L4 8l2 3 3-1.5V20h6V9.5L18 11l2-3-5-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span class="eyebrow">Attire</span>
         <h3>Dress Code</h3>
@@ -767,8 +717,8 @@ body::before{
         <p class="attire-note">(Strictly white is reserved for the bride)</p>
       </div>
 
-      <!-- Principal sponsors attire -->
-      <div class="detail-card detail-card--wide reveal">
+      <!-- Principal sponsors attire — hidden after the wedding; remove "hidden" to show again -->
+      <div class="detail-card detail-card--wide reveal" hidden>
         <div class="sponsor-attire">
           <div class="sponsor-attire__text">
             <div class="detail-card__icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4h6M9 4a3 3 0 006 0M9 4L4 8l2 3 3-1.5V20h6V9.5L18 11l2-3-5-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -804,10 +754,10 @@ body::before{
         <span class="eyebrow">Ceremony</span>
         <h3>Saint Augustine Parish Church</h3>
         <div class="venue-photo">
-          <img src="images/ceremony-venue.jpg" alt="Saint Augustine Parish Church in Bay, Laguna, where the ceremony will be held" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/ceremony-venue.jpg" alt="Saint Augustine Parish Church in Bay, Laguna, where the ceremony was held" loading="lazy" onerror="this.style.display='none'">
         </div>
-        <p>We will exchange our vows at the centuries-old stone church in the heart of Bay, Laguna. Please arrive by 1:30 PM so everyone is seated before the processional begins.</p>
-        <p class="venue-meta">Ceremony at 2:00 PM<br>Bay, Laguna</p>
+        <p>We exchanged our vows at the centuries-old stone church in the heart of Bay, Laguna. Thank you to everyone who was there to witness it.</p>
+        <p class="venue-meta">December 19, 2026, 2:00 PM<br>Bay, Laguna</p>
         <div class="map-embed">
           <iframe src="https://maps.google.com/maps?q=Saint%20Augustine%20Parish%20Church%2C%20Bay%2C%20Laguna%2C%20Philippines&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Ceremony venue map"></iframe>
         </div>
@@ -820,10 +770,10 @@ body::before{
         <span class="eyebrow">Reception</span>
         <h3>Royal Palm Resort</h3>
         <div class="venue-photo">
-          <img src="images/reception-venue.jpg" alt="Entrance of Royal Palm Resort in Bay, Laguna, where the reception will be held" loading="lazy" onerror="this.style.display='none'">
+          <img src="images/reception-venue.jpg" alt="Entrance of Royal Palm Resort in Bay, Laguna, where the reception was held" loading="lazy" onerror="this.style.display='none'">
         </div>
-        <p>Dinner and celebration to follow the ceremony. We would love for you to join us as we continue the day together.</p>
-        <p class="venue-meta">Reception at 6:00 PM<br>F.T. San Luis Avenue, Brgy. Puypuy, Bay, Laguna</p>
+        <p>Dinner and celebration followed the ceremony. Thank you to everyone who joined us as we continued the day together.</p>
+        <p class="venue-meta">December 19, 2026, 6:00 PM<br>F.T. San Luis Avenue, Brgy. Puypuy, Bay, Laguna</p>
         <div class="map-embed">
           <iframe src="https://maps.google.com/maps?q=Royal%20Palm%20Resort%2C%20F.T.%20San%20Luis%20Avenue%2C%20Brgy.%20Puypuy%2C%20Bay%2C%20Laguna&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Venue map"></iframe>
         </div>
@@ -986,7 +936,8 @@ body::before{
 <!-- ============================================================
      FAQ
      ============================================================ -->
-<section class="section section--alt" id="faqs">
+<!-- Hidden after the wedding. To show again, remove "hidden" here and on the FAQs menu link. -->
+<section class="section section--alt" id="faqs" hidden>
   <div class="container">
     <div class="section-title-wrap reveal">
       <span class="kicker">Got Questions?</span>
@@ -1048,17 +999,17 @@ body::before{
 </section>
 
 <!-- ============================================================
-     RSVP
+     MESSAGES FOR THE NEWLYWEDS (formerly RSVP; ids keep the old name)
      ============================================================ -->
 <section class="section" id="rsvp">
   <div class="container">
     <div class="section-title-wrap reveal">
-      <span class="kicker">Kindly Respond</span>
-      <h2 class="section-title">RSVP</h2>
+      <span class="kicker">For the Newlyweds</span>
+      <h2 class="section-title">Leave a Message</h2>
     </div>
 
     <div class="rsvp__wrap reveal">
-      <p class="rsvp-deadline">We'd love to know if you can make it — kindly respond by December 10, 2026.</p>
+      <p class="rsvp-deadline">Share your wishes, advice, or a favorite memory from the day. We'd love to read it.</p>
 
       <!-- Netlify Forms: submissions appear under Forms > "rsvp" in the Netlify dashboard.
            Set the notification email there to aamalabanan0@gmail.com. -->
@@ -1071,22 +1022,12 @@ body::before{
         </div>
 
         <div class="form-group">
-          <label>Will You Be Attending?</label>
-          <div class="attendance-toggle">
-            <input type="radio" name="attendance" id="attendYes" value="yes" required>
-            <label for="attendYes">Joyfully Yes</label>
-            <input type="radio" name="attendance" id="attendNo" value="no">
-            <label for="attendNo">Sadly Can't Make It</label>
-          </div>
+          <label for="rsvpMessage">Your Message</label>
+          <textarea id="rsvpMessage" name="message" required placeholder="Congratulations, Francis &amp; Alaine…"></textarea>
         </div>
 
-        <div class="form-group">
-          <label for="rsvpMessage">Message to the Couple <span style="text-transform:none;font-weight:400;">(optional)</span></label>
-          <textarea id="rsvpMessage" name="message" placeholder="Leave a well-wish, a song request, anything at all…"></textarea>
-        </div>
-
-        <button type="submit" class="btn btn--primary" id="rsvpSubmit">Send RSVP</button>
-        <p class="rsvp-error" id="rsvpError" hidden>Sorry — your RSVP could not be sent. Please check your connection and try again.</p>
+        <button type="submit" class="btn btn--primary" id="rsvpSubmit">Send Message</button>
+        <p class="rsvp-error" id="rsvpError" hidden>Sorry — your message could not be sent. Please check your connection and try again.</p>
       </form>
 
       <div class="rsvp-confirmation" id="rsvpConfirmation" hidden>
@@ -1094,7 +1035,7 @@ body::before{
           <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4" pathLength="1"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
         </div>
         <h3 id="rsvpConfirmTitle">Thank You!</h3>
-        <p id="rsvpConfirmText">Your RSVP has been received. We can't wait to celebrate with you.</p>
+        <p id="rsvpConfirmText">Your message is on its way to us. Thank you for your love and well-wishes.</p>
       </div>
     </div>
   </div>
@@ -1109,7 +1050,7 @@ body::before{
   <p class="footer-names">Francis &amp; Alaine</p>
   <p class="footer-date">December 19, 2026</p>
   <div class="footer-rule"></div>
-  <p class="footer-tagline">Thank you for being part of our journey and for celebrating this beautiful milestone with us. We can’t wait to share this special day with you! 🤍</p>
+  <p class="footer-tagline">Thank you for being part of our journey and for celebrating this beautiful milestone with us. We’re so grateful we got to share our special day with you! 🤍</p>
 </footer>
 
 <!-- ============================================================
@@ -1351,7 +1292,7 @@ body::before{
     enter(hero.querySelectorAll('.hero__arch ellipse'), { scale: 0.2 }, { delay: 1.7, stagger: 0.12, stiffness: 200, damping: 12 });
 
     enter(hero.querySelector('.hero__kicker'), { y: 14 }, { delay: 0.2 });
-    enter(hero.querySelector('.hero__wedo'), { y: 18 }, { delay: 0.4 });
+    enter(hero.querySelector('.hero__cheer'), { y: 24, scale: 0.92 }, { delay: 0.4 });
     enter(chars, { y: 70, rotate: 8 }, { delay: 0.55, stagger: 0.045, stiffness: 160, damping: 15, fade: 0.5 });
 
     var dateRow = hero.querySelector('.hero__date-row');
@@ -1359,11 +1300,7 @@ body::before{
     enter(dateRow.querySelector('.hero__date'), { y: 10 }, { delay: 1.15 });
     enter(dateRow.querySelectorAll('.rule'), { scale: 0 }, { delay: 1.25, stiffness: 120, damping: 20 });
 
-    var cd = hero.querySelector('.hero__countdown');
-    cd.style.opacity = '1';
-    enter(cd.querySelectorAll('.countdown-item'), { y: 26, scale: 0.9 }, { delay: 1.35, stagger: 0.08, stiffness: 180, damping: 16 });
-
-    enter(hero.querySelector('.save-date'), { y: 16 }, { delay: 1.7 });
+    enter(hero.querySelector('.hero__thanks'), { y: 16 }, { delay: 1.4 });
     enter(hero.querySelector('.hero__scroll'), { y: 12 }, { delay: 1.9 });
     var gal = hero.querySelector('.hero__gallery');
     gal.style.opacity = '1';
@@ -1620,7 +1557,7 @@ body::before{
     root.classList.add('touch');
     var pressDown = { type: 'spring', stiffness: 500, damping: 30 };
     var pressUp = { type: 'spring', stiffness: 320, damping: 14 };
-    var PRESSABLE = '.btn, .save-date__btn, .gallery-thumb, .arch-frame, .attendance-toggle label, .faq-question, .nav-link--cta, .save-date__menu a, .save-date__menu button, .detail-card';
+    var PRESSABLE = '.btn, .gallery-thumb, .arch-frame, .faq-question, .nav-link--cta, .detail-card';
     document.querySelectorAll(PRESSABLE).forEach(function(el){
       var isCard = el.classList.contains('detail-card');
       var depth = isCard ? 0.985 : el.classList.contains('faq-question') ? 0.98 : 0.94;
@@ -1656,7 +1593,7 @@ body::before{
   /* ---------- Magnetic buttons ---------- */
   if (MOTION && FINE_POINTER){
     var magSpring = { type: 'spring', stiffness: 260, damping: 16 };
-    document.querySelectorAll('.btn--primary, .save-date__btn, .nav-link--cta').forEach(function(btn){
+    document.querySelectorAll('.btn--primary, .nav-link--cta').forEach(function(btn){
       btn.addEventListener('pointermove', function(e){
         var r = btn.getBoundingClientRect();
         M.animate(btn, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.3 }, magSpring);
@@ -1664,80 +1601,6 @@ body::before{
       btn.addEventListener('pointerleave', function(){ M.animate(btn, { x: 0, y: 0 }, magSpring); });
     });
   }
-
-  /* ---------- Countdown (digits roll when they change) ---------- */
-  var WEDDING_DATE = new Date('2026-12-19T14:00:00+08:00');
-  var cdDays = document.getElementById('cdDays'),
-      cdHours = document.getElementById('cdHours'),
-      cdMins = document.getElementById('cdMins'),
-      cdSecs = document.getElementById('cdSecs');
-  var cdStarted = false;
-
-  function pad(n){ return String(n).padStart(2,'0'); }
-  function setNum(el, val){
-    if (el.textContent === val) return;
-    el.textContent = val;
-    if (MOTION && cdStarted) M.animate(el, { y: [-14, 0], opacity: [0, 1] }, { type: 'spring', stiffness: 300, damping: 22 });
-  }
-  function updateCountdown(){
-    var diff = WEDDING_DATE - new Date();
-    if (diff <= 0){
-      cdDays.textContent = cdHours.textContent = cdMins.textContent = cdSecs.textContent = '00';
-      return;
-    }
-    var s = Math.floor(diff/1000);
-    setNum(cdDays, pad(Math.floor(s / 86400)));
-    setNum(cdHours, pad(Math.floor((s % 86400) / 3600)));
-    setNum(cdMins, pad(Math.floor((s % 3600) / 60)));
-    setNum(cdSecs, pad(s % 60));
-    cdStarted = true;
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  /* ---------- Save the Date ---------- */
-  var saveBtn = document.getElementById('saveDateBtn');
-  var saveMenu = document.getElementById('saveDateMenu');
-  function setSaveMenu(open){
-    if (open === !saveMenu.hidden) return;
-    saveBtn.setAttribute('aria-expanded', String(open));
-    if (open){
-      saveMenu.hidden = false;
-      if (MOTION) M.animate(saveMenu, { opacity: [0, 1], scale: [0.92, 1], y: [-8, 0] }, { type: 'spring', stiffness: 380, damping: 26 });
-    } else if (MOTION){
-      M.animate(saveMenu, { opacity: 0, scale: 0.96, y: -4 }, { duration: 0.15 }).then(function(){
-        if (saveBtn.getAttribute('aria-expanded') === 'false') saveMenu.hidden = true;
-      });
-    } else {
-      saveMenu.hidden = true;
-    }
-  }
-  saveBtn.addEventListener('click', function(e){ e.stopPropagation(); setSaveMenu(saveMenu.hidden); });
-  document.addEventListener('click', function(e){ if (!saveMenu.contains(e.target)) setSaveMenu(false); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !saveMenu.hidden){ setSaveMenu(false); saveBtn.focus(); } });
-  saveMenu.querySelector('a').addEventListener('click', function(){ setSaveMenu(false); });
-
-  document.getElementById('icsDownload').addEventListener('click', function(){
-    var ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Francis & Alaine//Wedding//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-      'BEGIN:VEVENT',
-      'UID:francis-alaine-20261219@wedding',
-      'DTSTAMP:20261001T000000Z',
-      'DTSTART:20261219T060000Z',
-      'DTEND:20261219T140000Z',
-      "SUMMARY:Francis & Alaine's Wedding",
-      'LOCATION:Saint Augustine Parish Church\\, Bay\\, Laguna',
-      'DESCRIPTION:Ceremony at 2:00 PM — Saint Augustine Parish Church\\, Bay\\, Laguna.\\nReception at 6:00 PM — Royal Palm Resort\\, Bay\\, Laguna.',
-      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Francis & Alaine\'s wedding is tomorrow!', 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'
-    ].join('\r\n');
-    var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-    var a = document.createElement('a');
-    a.href = url; a.download = 'francis-alaine-wedding.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-    setSaveMenu(false);
-  });
 
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll('.faq-item').forEach(function(item){
@@ -1831,20 +1694,12 @@ body::before{
     touchX = touchY = null;
   });
 
-  /* ---------- RSVP form ---------- */
+  /* ---------- Message form ---------- */
   var rsvpForm = document.getElementById('rsvpForm');
   var rsvpSubmit = document.getElementById('rsvpSubmit');
   var rsvpConfirmation = document.getElementById('rsvpConfirmation');
 
-  rsvpForm.querySelectorAll('.attendance-toggle input').forEach(function(input){
-    input.addEventListener('change', function(){
-      var label = rsvpForm.querySelector('label[for="' + input.id + '"]');
-      if (MOTION && label) M.animate(label, { scale: [0.92, 1] }, { type: 'spring', stiffness: 420, damping: 14 });
-      buzz(8);
-    });
-  });
-
-  function submitRSVP(data){
+  function submitMessage(data){
     // Posts to Netlify Forms. Netlify detects the form at deploy time from the
     // static HTML above; submissions land under Forms > "rsvp" in the dashboard.
     var body = new URLSearchParams();
@@ -1855,7 +1710,7 @@ body::before{
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString()
     }).then(function(res){
-      if (!res.ok) throw new Error('RSVP submission failed (' + res.status + ')');
+      if (!res.ok) throw new Error('Message submission failed (' + res.status + ')');
     });
   }
 
@@ -1893,33 +1748,25 @@ body::before{
 
   rsvpForm.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = document.getElementById('rsvpName').value.trim();
-    var attendance = rsvpForm.querySelector('input[name="attendance"]:checked');
-    if (!name || !attendance) return;
+    var nameField = document.getElementById('rsvpName');
+    var messageField = document.getElementById('rsvpMessage');
+    nameField.value = nameField.value.trim();
+    messageField.value = messageField.value.trim();
+    if (!rsvpForm.reportValidity()) return; // catches entries that were only spaces
 
-    var data = {
-      name: name,
-      attendance: attendance.value,
-      message: document.getElementById('rsvpMessage').value.trim()
-    };
+    var data = { name: nameField.value, message: messageField.value };
 
     document.getElementById('rsvpError').hidden = true;
     rsvpSubmit.disabled = true;
     rsvpSubmit.textContent = 'Sending…';
 
-    submitRSVP(data).then(function(){
+    submitMessage(data).then(function(){
       var br = rsvpSubmit.getBoundingClientRect();
       rsvpForm.hidden = true;
       rsvpConfirmation.hidden = false;
-      if (data.attendance === 'yes'){
-        document.getElementById('rsvpConfirmTitle').textContent = 'Thank You, ' + data.name + '!';
-        document.getElementById('rsvpConfirmText').textContent = "Your RSVP has been received. We can't wait to celebrate with you.";
-        heartBurst(br.left + br.width / 2, br.top + br.height / 2);
-        buzz([14, 60, 14, 60, 30]);
-      } else {
-        document.getElementById('rsvpConfirmTitle').textContent = 'We\'ll Miss You, ' + data.name;
-        document.getElementById('rsvpConfirmText').textContent = "Thank you for letting us know. You'll be in our thoughts on the day.";
-      }
+      document.getElementById('rsvpConfirmTitle').textContent = 'Thank You, ' + data.name + '!';
+      heartBurst(br.left + br.width / 2, br.top + br.height / 2);
+      buzz([14, 60, 14, 60, 30]);
       if (MOTION){
         var strokes = toArray(rsvpConfirmation.querySelectorAll('svg circle, svg path'));
         drawStroke(strokes[0], 0.7, 0);
@@ -1928,10 +1775,10 @@ body::before{
         enter(rsvpConfirmation.querySelectorAll('h3, p'), { y: 14 }, { delay: 0.25, stagger: 0.1 });
       }
     }).catch(function(err){
-      console.error('RSVP error:', err);
+      console.error('Message error:', err);
       document.getElementById('rsvpError').hidden = false;
       rsvpSubmit.disabled = false;
-      rsvpSubmit.textContent = 'Send RSVP';
+      rsvpSubmit.textContent = 'Send Message';
       if (MOTION) M.animate(rsvpSubmit, { x: [0, -8, 8, -5, 5, 0] }, { duration: 0.45 });
     });
   });
