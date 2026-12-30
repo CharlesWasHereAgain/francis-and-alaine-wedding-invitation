@@ -213,14 +213,24 @@ body::before{
   content:""; position:absolute; inset:0;
   background:linear-gradient(180deg, rgba(222,210,244,.78), rgba(236,229,250,.9));
 }
-.hero__arch{ position:absolute; top:9%; left:50%; transform:translateX(-50%); width:min(78vw,620px); color:var(--gold); opacity:.55; z-index:1; pointer-events:none; }
-.hero__arch svg{ width:100%; height:auto; display:block; }
-
-.hero__content{ position:relative; z-index:3;display:flex; flex-direction:column; align-items:center; }
+.hero__content{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:1.9rem; }
+.hero__text{ display:flex; flex-direction:column; align-items:center; }
+/* wedding portrait: arch-shaped, with a thin double frame */
+.hero__portrait{
+  display:block; position:relative; flex-shrink:0; overflow:hidden; padding:0;
+  width:min(62vw, 34svh, 300px); min-width:190px; aspect-ratio:4/5;
+  border-radius:999px 999px 18px 18px; background:var(--ivory);
+  box-shadow:0 0 0 6px var(--ivory), 0 0 0 7.5px var(--gold), 0 30px 60px -22px rgba(58,48,74,.55);
+}
+.hero__portrait img{ width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; }
+@media (min-width:900px){
+  .hero__content{ flex-direction:row; justify-content:center; gap:clamp(3rem,6vw,5.5rem); }
+  .hero__portrait{ width:min(32vw, 42svh, 390px); aspect-ratio:2/3; }
+  .hero .hero__names{ font-size:clamp(3rem, 5.4vw, 4.9rem); white-space:nowrap; }
+  .hero .hero__cheer{ font-size:clamp(2rem, 3.6vw, 3.1rem); max-width:13em; }
+}
 /* hero entrance is choreographed in JS (Motion); these are its starting states */
-.motion .hero__content > *, .motion .hero__scroll, .motion .hero__gallery{ opacity:0; }
-.motion .hero__arch path{ stroke-dasharray:1; stroke-dashoffset:1; }
-.motion .hero__arch ellipse{ opacity:0; }
+.motion .hero__text > *, .motion .hero__portrait, .motion .hero__scroll, .motion .hero__gallery{ opacity:0; }
 .hero__petals{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
 
 .hero__kicker{ font-size:var(--text-kicker); letter-spacing:.25em; text-transform:uppercase; color:var(--kicker); font-weight:600; }
@@ -555,17 +565,13 @@ body::before{
     <img src="images/hero-bg.jpg" alt="" onerror="this.style.display='none'">
   </div>
 
-  <div class="hero__arch" aria-hidden="true">
-    <svg viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M14,124 L14,58 A86,86 0 0 1 186,58 L186,124" stroke="currentColor" stroke-width="1.4" pathLength="1"/>
-      <ellipse cx="22" cy="55" rx="9" ry="4" fill="currentColor" opacity=".5" transform="rotate(-30 22 55)"/>
-      <ellipse cx="178" cy="55" rx="9" ry="4" fill="currentColor" opacity=".5" transform="rotate(30 178 55)"/>
-    </svg>
-  </div>
-
   <canvas class="hero__petals" id="heroPetals" aria-hidden="true"></canvas>
 
   <div class="hero__content">
+    <button type="button" class="hero__portrait" data-lightbox aria-label="View wedding photo of Francis and Alaine">
+      <img src="images/wedding.jpg" width="1024" height="1536" fetchpriority="high" alt="Francis and Alaine on their wedding day, smiling together in front of the altar with her bouquet">
+    </button>
+    <div class="hero__text">
     <p class="hero__kicker">Just Married</p>
     <p class="hero__cheer" lang="fil">Mabuhay ang Bagong&nbsp;Kasal!</p>
     <h1 class="hero__names">Francis <span class="amp">&amp;</span> Alaine</h1>
@@ -576,6 +582,7 @@ body::before{
     </div>
 
     <p class="hero__thanks">Thank you for celebrating our special day with us.</p>
+    </div>
   </div>
 
   <a href="#story" class="hero__scroll" aria-label="Scroll to Our Story">
@@ -1281,16 +1288,13 @@ body::before{
   var hero = document.getElementById('home');
   var heroContent = hero.querySelector('.hero__content');
   var heroImg = hero.querySelector('.hero__photo img');
-  var heroArchSvg = hero.querySelector('.hero__arch svg');
 
   if (MOTION){
     var names = hero.querySelector('.hero__names');
     var chars = splitChars(names);
     names.style.opacity = '1';
 
-    drawStroke(hero.querySelector('.hero__arch path'), 2.2, 0.1, 'cubic-bezier(.65,0,.35,1)');
-    enter(hero.querySelectorAll('.hero__arch ellipse'), { scale: 0.2 }, { delay: 1.7, stagger: 0.12, stiffness: 200, damping: 12 });
-
+    enter(hero.querySelector('.hero__portrait'), { y: 40, scale: 0.94 }, { delay: 0.1, stiffness: 90, damping: 17 });
     enter(hero.querySelector('.hero__kicker'), { y: 14 }, { delay: 0.2 });
     enter(hero.querySelector('.hero__cheer'), { y: 24, scale: 0.92 }, { delay: 0.4 });
     enter(chars, { y: 70, rotate: 8 }, { delay: 0.55, stagger: 0.045, stiffness: 160, damping: 15, fade: 0.5 });
@@ -1310,7 +1314,6 @@ body::before{
     var mx = 0, my = 0, heroP = 0;
     function paintHero(){
       if (heroImg) heroImg.style.transform = 'translate3d(' + (mx * -14) + 'px,' + (heroP * hero.offsetHeight * 0.28 + my * -10) + 'px,0) scale(1.12)';
-      if (heroArchSvg) heroArchSvg.style.transform = 'translate3d(' + (mx * 10) + 'px,' + (my * 8) + 'px,0)';
       heroContent.style.transform = heroP ? 'translate3d(0,' + (heroP * -70) + 'px,0)' : '';
       heroContent.style.opacity = heroP ? String(clamp01(1 - heroP * 1.5)) : '';
     }
@@ -1557,7 +1560,7 @@ body::before{
     root.classList.add('touch');
     var pressDown = { type: 'spring', stiffness: 500, damping: 30 };
     var pressUp = { type: 'spring', stiffness: 320, damping: 14 };
-    var PRESSABLE = '.btn, .gallery-thumb, .arch-frame, .faq-question, .nav-link--cta, .detail-card';
+    var PRESSABLE = '.btn, .hero__portrait, .gallery-thumb, .arch-frame, .faq-question, .nav-link--cta, .detail-card';
     document.querySelectorAll(PRESSABLE).forEach(function(el){
       var isCard = el.classList.contains('detail-card');
       var depth = isCard ? 0.985 : el.classList.contains('faq-question') ? 0.98 : 0.94;
